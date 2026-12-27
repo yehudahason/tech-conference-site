@@ -38,7 +38,11 @@ function Footer() {
         <section><h2>// Venue</h2><p>{conference.location.venue}<br />{conference.location.city}, {conference.location.state}<br />{dates}</p></section>
       </div>
     </div>
-    <div className="footer-bottom"><p>© 2026 DevHorizon. All rights reserved.</p><a href="#top">Back to top ↑</a></div>
+    <div className="footer-bottom">
+      <p>© 2026 DevHorizon. All rights reserved.</p>
+      <p className="footer-credit">Coded by <a href="https://github.com/yehudahason">Yehuda Hason</a></p>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>;
 }
 

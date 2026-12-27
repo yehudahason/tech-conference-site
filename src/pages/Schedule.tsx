@@ -3,16 +3,14 @@ import { useSearchParams } from 'react-router-dom';
 import { publicTracks, talks } from '../conference';
 import { TalkCard } from '../components/TalkCard';
 import { useSavedSchedule } from '../components/SavedSchedule';
+import { filterSchedule, getScheduleFilters, updateScheduleParams } from '../schedule';
 
 export function Schedule() {
   const [params, setParams] = useSearchParams();
   const { saved } = useSavedSchedule();
-  const selectedTalk = talks.find(talk => talk.id === params.get('talk'));
-  const dayValue = Number(params.get('day') ?? selectedTalk?.day ?? 1);
-  const day = [1, 2, 3].includes(dayValue) ? dayValue : 1;
-  const selectedTracks = params.getAll('track').filter(id => publicTracks.some(track => track.id === id));
-  const onlySaved = params.get('saved') === 'true';
-  const filtered = talks.filter(talk => talk.day === day && (!selectedTracks.length || selectedTracks.includes(talk.trackId)) && (!onlySaved || saved.includes(talk.id)));
+  const filters = getScheduleFilters(params, talks, publicTracks);
+  const { selectedTalk, day, selectedTracks, onlySaved } = filters;
+  const filtered = filterSchedule(talks, filters, saved);
   const listRef = useRef<HTMLDivElement>(null);
   const savedFilterRef = useRef<HTMLButtonElement>(null);
   const pendingFocus = useRef<{ nextTalkId?: string } | null>(null);
@@ -34,7 +32,7 @@ export function Schedule() {
   }, [saved]);
 
   function update(change: (next: URLSearchParams) => void) {
-    const next = new URLSearchParams(params); next.delete('talk'); change(next); setParams(next, { replace: true });
+    setParams(updateScheduleParams(params, day, change), { replace: true });
   }
   return <main id="main-content" tabIndex={-1} className="page-content schedule-page">
     <h1 className="page-heading">// schedule</h1>

@@ -137,8 +137,9 @@ ul { padding: 0; list-style: none; }
 .footer-columns h2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; }
 .footer-columns ul { display: flex; flex-direction: column; gap: 12px; }
 .footer-columns a:hover, .footer-bottom a:hover { color: var(--accent); text-decoration: underline; }
-.footer-bottom { overflow-wrap: anywhere; margin-top: 40px; padding-block: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 0.75rem; line-height: 1.0625rem; letter-spacing: .5px; }
+.footer-bottom { overflow-wrap: anywhere; margin-top: 40px; padding-block: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 0.75rem; line-height: 1.0625rem; letter-spacing: .5px; }
 .footer-bottom p { text-transform: uppercase; }
+.footer-credit a { text-decoration: underline; }
 @media (max-width: 1150px) {
   .site-shell { padding-inline: 20px; }
   .home-page { margin-block: 40px; }

@@ -28,6 +28,7 @@ npm run dev
 ## Build and deployment
 
 - `npm run build` — type-check and build for production.
+- `npm test` — run schedule, bookmark and conference-data unit tests (Node.js 24+).
 - `npm run preview` — preview the build locally.
 - `npm run deploy` — publish to GitHub Pages using the `gh-pages` branch.
 
