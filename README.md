@@ -4,7 +4,9 @@
 
 A responsive tech conference website built for a [Frontend Mentor](https://www.frontendmentor.io/) challenge using the supplied Figma design.
 
-**Live site:** [View DevHorizon](https://yehudahason.github.io/tech-conference-site/)
+My solution here- [Live site ](https://yehudahason.github.io/tech-conference-site/)
+
+**Frontend Mentor challenge :** [Tech Conference Site](https://www.frontendmentor.io/challenges/tech-conference-site)
 
 ## Features
 
