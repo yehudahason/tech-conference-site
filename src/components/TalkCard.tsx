@@ -7,10 +7,11 @@ interface TalkCardProps {
   highlight?: boolean;
   initiallyExpanded?: boolean;
   headingLevel?: 2 | 3 | 4;
+  showDay?: boolean;
   onBeforeRemove?: (talkId: string) => void;
 }
 
-export function TalkCard({ talk, highlight = false, initiallyExpanded = false, headingLevel = 3, onBeforeRemove }: TalkCardProps) {
+export function TalkCard({ talk, highlight = false, initiallyExpanded = false, headingLevel = 3, showDay = false, onBeforeRemove }: TalkCardProps) {
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const detailsId = useId();
   const speaker = findSpeaker(talk.speakerId);
@@ -28,7 +29,7 @@ export function TalkCard({ talk, highlight = false, initiallyExpanded = false, h
       </button>
     </div>
     <div className="talk-ticket">
-      <div className="talk-time"><strong><span className="sr-only">Starts at </span>{talk.startTime}</strong><span><span className="sr-only">Ends at </span>{talk.endTime}</span></div>
+      <div className="talk-time">{showDay && !highlight && <span className="talk-day">Day {talk.day}</span>}<strong><span className="sr-only">Starts at </span>{talk.startTime}</strong><span><span className="sr-only">Ends at </span>{talk.endTime}</span></div>
       <div className="barcode"><img src={image('pattern-barcode.svg')} width="122" height="40" alt="" /></div>
       {highlight ? <span className="talk-day">Day {talk.day}</span> : <button type="button" className="bookmark-button" aria-pressed={bookmarked} aria-label={`Save ${talk.title} to My Schedule`} onClick={event => {
         if (bookmarked && document.activeElement === event.currentTarget) onBeforeRemove?.(talk.id);

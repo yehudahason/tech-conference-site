@@ -11,8 +11,8 @@ My solution here- [Live site ](https://yehudahason.github.io/tech-conference-sit
 ## Features
 
 - Home, Schedule and Speakers pages.
-- Day and track filters with expandable talk details.
-- Personal schedule saved in localStorage.
+- Day and track filters with expandable talk details, including an All Days view.
+- Personal schedule saved in localStorage, spanning all days unless a specific day is selected.
 - Accessible speaker dialogs and keyboard navigation.
 - Responsive layouts with locally hosted fonts and images.
 
@@ -30,7 +30,7 @@ npm run dev
 ## Build and deployment
 
 - `npm run build` — type-check and build for production.
-- `npm test` — run schedule, bookmark and conference-data unit tests (Node.js 24+).
+- `npm test` — run schedule, navigation, bookmark and conference-data unit tests (Node.js 24+).
 - `npm run preview` — preview the build locally.
 - `npm run deploy` — publish to GitHub Pages using the `gh-pages` branch.
 
