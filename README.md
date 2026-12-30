@@ -42,4 +42,4 @@ npm run dev
 
 ## Author
 
-[Yehuda Hason](https://github.com/yehudahason)
+Coded by [Yehuda Hason](https://github.com/yehudahason).
